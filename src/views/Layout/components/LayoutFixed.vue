@@ -3,14 +3,14 @@
 import { useCategoryStore } from '@/stores/category';
 import { useScroll } from '@vueuse/core'
 
-const {y} = useScroll(window)
+const { y } = useScroll(window)
 //使用pinia中的数据
 const categoryStore = useCategoryStore()
 
 </script>
 
 <template>
-  <div class="app-header-sticky " :class="{show: y > 78}">
+  <div class="app-header-sticky " :class="{ show: y > 78 }">
     <div class="container">
       <RouterLink class="logo" to="/" />
       <!-- 导航区域 -->
@@ -19,7 +19,7 @@ const categoryStore = useCategoryStore()
           <RouterLink to="/">首页</RouterLink>
         </li>
         <li class="home" v-for="item in categoryStore.categoryList" :key="item.id">
-          <RouterLink to="/">{{ item.name }}</RouterLink>
+          <RouterLink :to="'/category/' + item.id">{{ item.name }}</RouterLink>
         </li>
       </ul>
 
