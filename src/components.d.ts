@@ -22,5 +22,6 @@ declare module 'vue' {
     ImageView: typeof import('./components/imageView/index.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    XtxSku: typeof import('./components/XtxSku/index.vue')['default']
   }
 }
