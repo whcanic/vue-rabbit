@@ -3,7 +3,7 @@ import { onMounted, ref } from 'vue';
 import HomePanel from './HomePanel.vue'
 import { getGoodsAPI } from '@/apis/home';
 import GoodsItem from './GoodsItem.vue';
-
+import { RouterLink } from 'vue-router';
 //获取数据列表
 const goodsProduct = ref([])
 const getGoods = async () => {
@@ -14,10 +14,11 @@ onMounted(() => getGoods())
 </script>
 
 <template>
+
   <div class="home-product">
     <HomePanel :title="cate.name" v-for="cate in goodsProduct" :key="cate.id">
       <div class="box">
-        <RouterLink class="cover" to="/">
+        <RouterLink class="cover" :to="`/category/${cate.id}`">
           <img v-img-lazy="cate.picture" />
           <strong class="label">
             <span>{{ cate.name }}馆</span>
@@ -67,9 +68,10 @@ onMounted(() => getGoods())
       margin-right: 10px;
       position: relative;
 
+
       img {
         width: 100%;
-        height: 100%;
+        height: 44%;
       }
 
       .label {

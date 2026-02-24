@@ -7,7 +7,9 @@ import { ref } from 'vue';
 const form = ref({
   account: '',
   password: '',
+  agree: true,
 })
+
 
 //规则对象
 const rules = {
@@ -17,8 +19,38 @@ const rules = {
   password: [
     { required: true, message: '密码不为空', trigger: 'blur' },
     { min: 6, max: 14, message: '密码长度应为6到14位', trigger: 'blur' },
+  ],
+  agree: [
+    {
+      validator: (rule, val, callback) => {
+        console.log(val);
+        //自定义校验逻辑
+        //勾选就通过，不勾选就不通过
+        if (val) {
+          callback()
+        } else {
+          callback(new Error('请勾选协议'))
+        }
+      }
+    }
   ]
 }
+
+//3.获取form实例同意校验
+const formRef = ref(null)
+const doLogin = () => {
+  formRef.value.validate((valid) => {
+    //valid所有项表单都通过校验  才是true
+    console.log(valid);
+    //以参数作为判断条件，如果通过校验才执行登录逻辑
+    if (valid) {
+      //todo login
+    }
+
+  })
+}
+
+
 
 </script>
 
@@ -44,19 +76,19 @@ const rules = {
         </nav>
         <div class="account-box">
           <div class="form">
-            <el-form :model="form" :rules="rules" label-position="right" label-width="60px" status-icon>
+            <el-form ref="formRef" :model="form" :rules="rules" label-position="right" label-width="60px" status-icon>
               <el-form-item prop="account" label="账户">
                 <el-input v-model="form.account" />
               </el-form-item>
               <el-form-item prop="password" label="密码">
                 <el-input v-model="form.password" />
               </el-form-item>
-              <el-form-item label-width="22px">
-                <el-checkbox size="large">
+              <el-form-item prop="agree" label-width="22px">
+                <el-checkbox size="large" v-model="form.agree">
                   我已同意隐私条款和服务条款
                 </el-checkbox>
               </el-form-item>
-              <el-button size="large" class="subBtn">点击登录</el-button>
+              <el-button size="large" class="subBtn" @click="doLogin">点击登录</el-button>
             </el-form>
           </div>
         </div>
