@@ -1,6 +1,12 @@
 <script setup>
 import { ref } from 'vue';
+import { ElMessage } from 'element-plus';
+import 'element-plus/theme-chalk/el-message.css'
+import { useRouter } from 'vue-router';
+import { useUserStore } from '@/stores/user';
 
+
+const userStore = useUserStore()
 
 //表单校验功能（账户名加密码）
 //1.准备表单对象
@@ -38,15 +44,22 @@ const rules = {
 
 //3.获取form实例同意校验
 const formRef = ref(null)
+const router = useRouter()
 const doLogin = () => {
-  formRef.value.validate((valid) => {
+  const { account, password } = form.value
+  formRef.value.validate(async (valid) => {
     //valid所有项表单都通过校验  才是true
     console.log(valid);
     //以参数作为判断条件，如果通过校验才执行登录逻辑
     if (valid) {
       //todo login
-    }
+      await userStore.getUserInfo({ account, password })
+      //1.提示用户
+      ElMessage({ type: 'success', message: '登录成功' })
 
+      //2.跳转到首页
+      router.replace({ path: '/' })
+    }
   })
 }
 
