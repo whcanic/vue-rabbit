@@ -12,10 +12,15 @@ export const useUserStore = defineStore('user', () => {
     const res = await loginAPI({ account, password })
     userInfo.value = res.result
   }
-  //一对象格式把state action return 
+  //退出时清除用户信息
+  const clearUserInfo = () => {
+    userInfo.value = {}
+  }
+  //对象格式把state action return 
   return {
     userInfo,
     getUserInfo,
+    clearUserInfo,
   }
 }, {
   persist: true,
