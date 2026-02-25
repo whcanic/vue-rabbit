@@ -28,6 +28,13 @@ export const useCartStore = defineStore('cart', () => {
     cartlist.value.splice(idx, 1)
   }
 
+  //单选功能
+  const singleCheck = (skuId, selected) => {
+    //通过skuid找到要修改的，然后把selected修改为传来的selected
+    const item = cartlist.value.find((item) => item.skuId === skuId)
+    item.selected = selected
+  }
+
   //计算属性
   //1.总额的数量 所有项的count之和
   const allCount = computed(() => cartlist.value.reduce((a, c) => a + c.count, 0))
@@ -40,6 +47,7 @@ export const useCartStore = defineStore('cart', () => {
     delCart,
     allCount,
     allPrice,
+    singleCheck,
   }
 
 }, {
