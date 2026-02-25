@@ -21,7 +21,7 @@ export const useCartStore = defineStore('cart', () => {
   //2.定义action addcart
   const addCart = async (goods) => {
     const { skuId, count } = goods
-    if (isLogin) {
+    if (isLogin.value) {
       //登录之后的加入购物车逻辑
       await insertCartAPI({ skuId, count })
       updateNewList()
@@ -52,7 +52,10 @@ export const useCartStore = defineStore('cart', () => {
     }
   }
 
-
+  //清除购物车
+  const clearCart = () => {
+    cartlist.value = []
+  }
 
 
   //单选功能
@@ -86,6 +89,7 @@ export const useCartStore = defineStore('cart', () => {
     cartlist,
     addCart,
     delCart,
+    clearCart,
     isAll,
     allCount,
     allPrice,
@@ -93,6 +97,7 @@ export const useCartStore = defineStore('cart', () => {
     allCheck,
     selectedCount,
     selectedPrice,
+    updateNewList
   }
 
 }, {

@@ -11,8 +11,8 @@ const userStore = useUserStore()
 //表单校验功能（账户名加密码）
 //1.准备表单对象
 const form = ref({
-  account: '',
-  password: '',
+  account: '12056258282',
+  password: 'hm#qd@23!',
   agree: true,
 })
 
