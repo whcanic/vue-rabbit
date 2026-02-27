@@ -12,6 +12,7 @@ const pathSrc = path.resolve(__dirname, 'src')
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/vue-rabbit/',
   plugins: [
     vue(),
     vueDevTools(),

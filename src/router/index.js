@@ -14,7 +14,7 @@ import UserInfo from '@/views/Member/components/UserInfo.vue'
 import UserOrder from '@/views/Member/components/UserOrder.vue'
 //createrouter 创建路由实例  createwebhistory 创建history模式的路由
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHashHistory(import.meta.env.BASE_URL),
   //path 和components对应关系的位置
   routes: [
     {
